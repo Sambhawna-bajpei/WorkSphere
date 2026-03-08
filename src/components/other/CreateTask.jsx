@@ -41,64 +41,55 @@ const CreateTask = ({ refreshData, setUserData, authData }) => {
       setCategory('');  
   } 
     return (
-         <div className="p-5 bg-[#1c1c1c] mt-7 rounded">
-        <form onSubmit={(e)=>{
-          submitHandler(e)
-        }}
-          className="flex flex-wrap w-full items-center justify-between">
-          <div className="w-1/2">
-            <div>
-              <h3 className="text-sm text-grey-300 mb-0.5">Date</h3>
+         <div className="glass-card p-10 rounded-2xl border border-white/5 shadow-xl">
+        <form onSubmit={submitHandler}
+          className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+          <div className="flex flex-col gap-6">
+            <div className="flex flex-col gap-2">
+              <h3 className="text-sm font-semibold text-slate-400 ml-1 uppercase tracking-wider">Task Title</h3>
+              <input 
+              value={taskTitle}
+              onChange={(e)=>setTaskTitle(e.target.value)} 
+              className="bg-slate-900/50 border border-slate-700 py-3.5 px-5 rounded-xl outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-smooth placeholder:text-slate-600" type="text" placeholder="e.g. Design System Update" 
+              />
+            </div>
+            <div className="flex flex-col gap-2">
+              <h3 className="text-sm font-semibold text-slate-400 ml-1 uppercase tracking-wider">Date</h3>
               <input 
               value={taskDate}
-              onChange={(e)=>{
-                setTaskDate(e.target.value)
-              }} 
-              className="text-sm py-1 px-2 w-4/5 rounded outline-none bg-transparent border border-gray-500 mb-4" type="date" 
+              onChange={(e)=>setTaskDate(e.target.value)} 
+              className="bg-slate-900/50 border border-slate-700 py-3.5 px-5 rounded-xl outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-smooth text-slate-300" type="date" 
               />
             </div>
-            <div>
-              <h3 className="text-sm text-grey-300 mb-0.5">Assign to</h3>
+            <div className="flex flex-col gap-2">
+              <h3 className="text-sm font-semibold text-slate-400 ml-1 uppercase tracking-wider">Assign to</h3>
               <input 
               value={asignTo}
-              onChange={(e)=>{
-                setAsignTo(e.target.value)
-              }} 
-              className="text-sm py-1 px-2 w-4/5 rounded outline-none bg-transparent border border-gray-500 mb-4" type="text" placeholder="Employee Name"
+              onChange={(e)=>setAsignTo(e.target.value)} 
+              className="bg-slate-900/50 border border-slate-700 py-3.5 px-5 rounded-xl outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-smooth placeholder:text-slate-600" type="text" placeholder="Employee Name"
               />
             </div>
-            <div>
-              <h3 className="text-sm text-grey-300 mb-0.5">Category</h3>
+            <div className="flex flex-col gap-2">
+              <h3 className="text-sm font-semibold text-slate-400 ml-1 uppercase tracking-wider">Category</h3>
               <input 
               value={category}
-              onChange={(e)=>{
-                setCategory(e.target.value)
-              }} 
-              className="text-sm py-1 px-2 w-4/5 rounded outline-none bg-transparent border border-gray-500 mb-4" type="text" placeholder="design,dev etc." 
+              onChange={(e)=>setCategory(e.target.value)} 
+              className="bg-slate-900/50 border border-slate-700 py-3.5 px-5 rounded-xl outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-smooth placeholder:text-slate-600" type="text" placeholder="e.g. Development, Design" 
               />
             </div>
-            <div>
-            <h3 className="text-sm text-grey-300 mb-0.5">Task Title</h3>
-            <input 
-            value={taskTitle}
-            onChange={(e)=>{
-              setTaskTitle(e.target.value)
-            }} 
-            className="text-sm py-1 px-2 w-4/5 rounded outline-none bg-transparent border border-gray-500 mb-4" type="text" placeholder="Make a UI Design" 
-            />
           </div>
+          <div className="flex flex-col gap-6">
+            <div className="flex flex-col gap-2 h-full">
+              <h3 className="text-sm font-semibold text-slate-400 ml-1 uppercase tracking-wider">Description</h3>
+              <textarea 
+              value={taskDescription}
+              onChange={(e)=>setTaskDescription(e.target.value)} 
+              className="bg-slate-900/50 border border-slate-700 py-4 px-5 rounded-xl outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-smooth placeholder:text-slate-600 resize-none flex-grow" placeholder="Detailed task description..." rows="8"></textarea>
+            </div>
+            <button className="bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 rounded-xl transition-smooth shadow-lg shadow-blue-500/20 active:scale-[0.98] mt-auto">
+              Create New Task
+            </button>
           </div>
-          <div className="w-2/5 flex flex-col items-start">
-            <h3 className="text-sm text-grey-300 mb-0.5">Description</h3>
-            <textarea 
-            value={taskDescription}
-            onChange={(e)=>{
-              setTaskDescription(e.target.value)
-            }} 
-            className="w-full h-44 text-sm py-2 px-4 rounded outline-none bg-transparent border border-gray-500" name="" id="" cols="30" rows="10"></textarea>
-             <button className="bg-emerald-500 hover:bg-emerald-700 px-5 py-3 rounded-md text-sm mt-4 w-full cursor-pointer" >Create Task</button>
-          </div>
-         
         </form>
       </div>
     )

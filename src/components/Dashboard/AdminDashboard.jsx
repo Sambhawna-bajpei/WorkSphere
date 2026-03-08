@@ -5,10 +5,12 @@ import AllTask from "../other/AllTask";
 
 const AdminDashboard = (props) => {
   return (
-    <div className="h-screen w-full p-10">
+    <div className="p-8 md:p-12 bg-slate-900 min-h-screen flex flex-col gap-10">
       <Header changeUser={props.changeUser} />
-      <CreateTask refreshData={props.refreshData} setUserData={props.setUserData} authData={props.authData} />
-      <AllTask authData={props.authData} />
+      <div className="max-w-[1400px] mx-auto w-full flex flex-col gap-10">
+        <CreateTask refreshData={props.refreshData} setUserData={props.setUserData} authData={props.authData} />
+        <AllTask authData={props.authData} />
+      </div>
     </div>
   );
 };

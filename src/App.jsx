@@ -78,12 +78,13 @@ function App() {
   };
 
   return (
-    <>
-      {/* show login when there is no user */}
+    <div className="bg-slate-900 min-h-screen">
       {!user ? <Login handleLogin={handleLogin} /> : null}
-      {/* only render a dashboard once someone is logged in */}
-      {user && (user === "admin" ? <AdminDashboard changeUser={setuser} refreshData={refreshLoggedInUserData} setUserData={setUserData} authData={authData}/> : <EmployeeDashboard changeUser={setuser} data = {loggedInUserData} />)}
-    </>
+      {user && (user === "admin" ? 
+        <AdminDashboard changeUser={setuser} refreshData={refreshLoggedInUserData} setUserData={setUserData} authData={authData}/> : 
+        <EmployeeDashboard changeUser={setuser} data={loggedInUserData} />
+      )}
+    </div>
   );
 }
 
